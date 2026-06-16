@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Ingressos - Página Inicial</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Ícones Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        .container-principal {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .card-info {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .card-info h3 {
+            color: #ee5a24;
+            margin-bottom: 20px;
+            border-left: 4px solid #ee5a24;
+            padding-left: 15px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        .accordion-button:not(.collapsed)::after {
+            filter: brightness(0) invert(1);
+        }
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: #ff6b6b;
+        }
+        .badge-show {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            margin: 5px;
+        }
+        .setor-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+        .setor-card:hover {
+            transform: translateX(5px);
+            background: #fff3e0;
+        }
+        .btn-comprar {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn-comprar:hover {
+            background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+            transform: scale(1.02);
+        }
+        .footer {
+            text-align: center;
+            color: #ccc;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        .data-show {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .local-show {
+            font-size: 1.2rem;
+        }
+        i.bi {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container container-principal">
+        
+        <!-- Cabeçalho da página -->
+        <div class="hero-section">
+            <h1><i class="bi bi-ticket-perforated"></i> Show Ingressos 2025</h1>
+            <p>O maior evento de música do ano está chegando!</p>
+            <div class="mt-3">
+                <span class="badge bg-light text-dark badge-show"><i class="bi bi-calendar"></i> 15 de Novembro de 2025</span>
+                <span class="badge bg-warning text-dark badge-show"><i class="bi bi-geo-alt"></i> Allianz Parque - São Paulo/SP</span>
+                <span class="badge bg-danger badge-show"><i class="bi bi-clock"></i> Abertura dos portões: 16h</span>
+            </div>
+        </div>
+        
+        <!-- ACCORDION 1: Informações do Evento -->
+        <div class="card-info">
+            <h3><i class="bi bi-info-circle"></i> Informações do Evento</h3>
+            <div class="accordion" id="accordionEvento">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAtracao" aria-expanded="true">
+                            <i class="bi bi-mic"></i> Atrações Confirmadas
+                            <span class="badge bg-danger ms-2">Novo</span>
+                            <span class="badge bg-warning text-dark ms-2">Limitado</span>
+                        </button>
+                    </h2>
+                    <div id="collapseAtracao" class="accordion-collapse collapse show" data-bs-parent="#accordionEvento">
+                        <div class="accordion-body">
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-star-fill text-warning"></i> <strong>Artista Principal:</strong> TBA (Anúncio em breve)</li>
+                                <li><i class="bi bi-music-note"></i> <strong>Bandas de Abertura:</strong> Banda A, Banda B, DJ X</li>
+                                <li><i class="bi bi-clock-history"></i> <strong>Duração estimada:</strong> 6 horas de show</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseServicos">
+                            <i class="bi bi-shop"></i> Serviços e Estrutura
+                            <span class="badge bg-info ms-2">Incluso</span>
+                        </button>
+                    </h2>
+                    <div id="collapseServicos" class="accordion-collapse collapse" data-bs-parent="#accordionEvento">
+                        <div class="accordion-body">
+                            <ul>
+                                <li><i class="bi bi-cup-straw"></i> Área de alimentação com food trucks</li>
+                                <li><i class="bi bi-gift"></i> Brinde: Camiseta oficial do evento</li>
+                                <li><i class="bi bi-wifi"></i> Wi-Fi gratuito</li>
+                                <li><i class="bi bi-archive"></i> Guarda-volumes</li>
+                                <li><i class="bi bi-heart"></i> Postos de atendimento médico</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRegras">
+                            <i class="bi bi-shield-check"></i> Regras e Recomendações
+                        </button>
+                    </h2>
+                    <div id="collapseRegras" class="accordion-collapse collapse" data-bs-parent="#accordionEvento">
+                        <div class="accordion-body">
+                            <ul>
+                                <li><i class="bi bi-x-circle text-danger"></i> Proibido entrar com bebidas alcoólicas</li>
+                                <li><i class="bi bi-check-circle text-success"></i> Crianças até 10 anos não pagam (setor Pista Comum)</li>
+                                <li><i class="bi bi-phone"></i> É permitido uso de celular para fotos e vídeos</li>
+                                <li><i class="bi bi-backpack"></i> Mochilas e bolsas serão vistoriadas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACCORDION 2: Setores e Preços -->
+        <div class="card-info">
+            <h3><i class="bi bi-map"></i> Setores e Valores</h3>
+            <div class="accordion" id="accordionSetores">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePista" aria-expanded="true">
+                            <i class="bi bi-people"></i> Pista
+                            <span class="badge bg-danger ms-2">Esgotando</span>
+                        </button>
+                    </h2>
+                    <div id="collapsePista" class="accordion-collapse collapse show" data-bs-parent="#accordionSetores">
+                        <div class="accordion-body">
+                            <div class="setor-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong><i class="bi bi-star-fill text-warning"></i> Pista VIP</strong>
+                                        <p class="mb-0 text-muted">Área exclusiva com lounge e open bar</p>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-success badge-show">R$ 300,00</span>
+                                        <span class="badge bg-danger ms-1 badge-show">Últimas unidades</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="setor-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong><i class="bi bi-people-fill"></i> Pista Comum</strong>
+                                        <p class="mb-0 text-muted">Área próxima ao palco</p>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-success badge-show">R$ 150,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArquibancada">
+                            <i class="bi bi-building"></i> Arquibancada
+                            <span class="badge bg-warning text-dark ms-2">Promoção</span>
+                        </button>
+                    </h2>
+                    <div id="collapseArquibancada" class="accordion-collapse collapse" data-bs-parent="#accordionSetores">
+                        <div class="accordion-body">
+                            <div class="setor-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong><i class="bi bi-eye"></i> Arquibancada Central</strong>
+                                        <p class="mb-0 text-muted">Melhor visibilidade do palco</p>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-success badge-show">R$ 120,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="setor-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong><i class="bi bi-aspect-ratio"></i> Arquibancada Lateral</strong>
+                                        <p class="mb-0 text-muted">Visão lateral do palco</p>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-success badge-show">R$ 80,00</span>
+                                        <span class="badge bg-info ms-1 badge-show">Meia-entrada</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="setor-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong><i class="bi bi-easel"></i> Cadeira Superior</strong>
+                                        <p class="mb-0 text-muted">Assentos numerados</p>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-success badge-show">R$ 100,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCamarote">
+                            <i class="bi bi-cup"></i> Camarote
+                            <span class="badge bg-secondary ms-2">Vip</span>
+                        </button>
+                    </h2>
+                    <div id="collapseCamarote" class="accordion-collapse collapse" data-bs-parent="#accordionSetores">
+                        <div class="accordion-body">
+                            <div class="setor-card">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong><i class="bi bi-crown"></i> Camarote Master</strong>
+                                        <p class="mb-0 text-muted">Espaço privativo com serviço de bengala</p>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-success badge-show">R$ 500,00</span>
+                                        <span class="badge bg-danger ms-1 badge-show">Exclusivo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botão Chamada para Ação -->
+        <div class="text-center mt-4">
+            <button class="btn btn-comprar text-white" id="btnComprar">
+                <i class="bi bi-cart-check"></i> Comprar Ingresso Agora
+            </button>
+            <p class="text-white mt-3 opacity-75">
+                <i class="bi bi-credit-card"></i> Parcelamos em até 6x sem juros | <i class="bi bi-shield-lock"></i> Compra 100% segura
+            </p>
+        </div>
+        
+        <!-- Rodapé -->
+        <div class="footer">
+            <p><i class="bi bi-envelope"></i> contato@showingressos.com | <i class="bi bi-telephone"></i> (11) 4002-8922</p>
+            <p>Realização: IFSP - Desenvolvedor Web - Turma 2</p>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Ação do botão comprar
+        document.getElementById('btnComprar').addEventListener('click', function() {
+            alert('🔐 Redirecionando para a área de vendas...\n\n' +
+                  'Você será direcionado para o formulário de cadastro para concluir sua compra.\n\n' +
+                  'Aproveite as condições especiais! 🎵');
+        });
+    </script>
+</body>
+</html>

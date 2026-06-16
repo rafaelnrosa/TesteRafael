@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Ingressos - Página Inicial</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Ícones Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .hero-section p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        .container-principal {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card-info {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .card-info h3 {
+            color: #ee5a24;
+            margin-bottom: 20px;
+            border-left: 4px solid #ee5a24;
+            padding-left: 15px;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        .accordion-button:not(.collapsed)::after {
+            filter: brightness(0) invert(1);
+        }
+        .badge-show {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            margin: 5px;
+        }
+        .setor-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: transform 0.2s;
+        }
+        .setor-card:hover {
+            transform: translateX(5px);
+            background: #fff3e0;
+        }
+        .btn-comprar {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn-comprar:hover {
+            background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+            transform: scale(1.02);
+        }
+        .footer {
+            text-align: center;
+            color: #ccc;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        .carousel {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .card-group .card {
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            margin: 0 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .card-group .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-group {
+            gap: 15px;
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        i.bi {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container container-principal">
+        
+        <!-- Cabeçalho da página -->
+        <div class="hero-section">
+            <h1><i class="bi bi-ticket-perforated"></i> Show Ingressos 2025</h1>
+            <p>O maior evento de música do ano está chegando!</p>
+            <div class="mt-3">
+                <span class="badge bg-light text-dark badge-show"><i class="bi bi-calendar"></i> 15 de Novembro de 2025</span>
+                <span class="badge bg-warning text-dark badge-show"><i class="bi bi-geo-alt"></i> Allianz Parque - São Paulo/SP</span>
+                <span class="badge bg-danger badge-show"><i class="bi bi-clock"></i> Abertura dos portões: 16h</span>
+            </div>
+        </div>
+        
+        <!-- CAROUSEL de imagens do evento -->
+        <div class="mb-5">
+            <div id="carouselEvento" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselEvento" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carouselEvento" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carouselEvento" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#carouselEvento" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=1200&h=400&fit=crop" class="d-block w-100" alt="Público em show">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5>Público Vibrante</h5>
+                            <p>Milhares de pessoas celebrando a música</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1200&h=400&fit=crop" class="d-block w-100" alt="Palco principal">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5>Palco Principal</h5>
+                            <p>Estrutura completa com telões e iluminação</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1200&h=400&fit=crop" class="d-block w-100" alt="Área de alimentação">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5>Área Gourmet</h5>
+                            <p>Food trucks e bebidas artesanais</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1200&h=400&fit=crop" class="d-block w-100" alt="Show noturno">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded">
+                            <h5>Experience Noturna</h5>
+                            <p>Um espetáculo de luzes e som</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselEvento" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselEvento" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- CARD-GROUP: Diferenciais do Evento -->
+        <div class="card-info">
+            <h3><i class="bi bi-stars"></i> Por que você não pode perder?</h3>
+            <div class="card-group">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=200&fit=crop" class="card-img-top" alt="Atrações">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger"><i class="bi bi-mic"></i> Grandes Atrações</h5>
+                        <p class="card-text">Artistas nacionais e internacionais confirmados. Line-up completo será divulgado em breve.</p>
+                        <span class="badge bg-danger">Em breve</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=400&h=200&fit=crop" class="card-img-top" alt="Estrutura">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger"><i class="bi bi-building"></i> Mega Estrutura</h5>
+                        <p class="card-text">Palco 360°, telões de LED, sistema de som de última geração e muito mais.</p>
+                        <span class="badge bg-success">Incluso</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1414016642750-7fdd78dc33d9?w=400&h=200&fit=crop" class="card-img-top" alt="Brindes">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger"><i class="bi bi-gift"></i> Brindes Exclusivos</h5>
+                        <p class="card-text">Todos os ingressos dão direito a camiseta oficial e kit de acessórios.</p>
+                        <span class="badge bg-warning text-dark">Limitado</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=400&h=200&fit=crop" class="card-img-top" alt="Estacionamento">
+                    <div class="card-body">
+                        <h5 class="card-title text-danger"><i class="bi bi-p-square"></i> Estacionamento</h5>
+                        <p class="card-text">Estacionamento oficial com segurança 24h e transfer gratuito.</p>
+                        <span class="badge bg-info">Opcional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ACCORDION: Setores e Preços -->
+        <div class="card-info">
+            <h3><i class="bi bi-map"></i> Setores e Valores</h3>
+            <div class="accordion" id="accordionSetores">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePista">
+                            <i class="bi bi-people"></i> Pista
+                            <span class="badge bg-danger ms-2">Esgotando</span>
+                        </button>
+                    </h2>
+                    <div id="collapsePista" class="accordion-collapse collapse show" data-bs-parent="#accordionSetores">
+                        <div class="accordion-body">
+                            <div class="setor-card d-flex justify-content-between align-items-center">
+                                <div><strong>Pista VIP</strong><br><small class="text-muted">Área exclusiva com lounge</small></div>
+                                <div><span class="badge bg-success">R$ 300,00</span> <span class="badge bg-danger">Últimas unidades</span></div>
+                            </div>
+                            <div class="setor-card d-flex justify-content-between align-items-center">
+                                <div><strong>Pista Comum</strong><br><small class="text-muted">Área próxima ao palco</small></div>
+                                <div><span class="badge bg-success">R$ 150,00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseArquibancada">
+                            <i class="bi bi-building"></i> Arquibancada
+                            <span class="badge bg-warning text-dark ms-2">Promoção</span>
+                        </button>
+                    </h2>
+                    <div id="collapseArquibancada" class="accordion-collapse collapse" data-bs-parent="#accordionSetores">
+                        <div class="accordion-body">
+                            <div class="setor-card d-flex justify-content-between align-items-center">
+                                <div><strong>Arquibancada Central</strong><br><small class="text-muted">Melhor visibilidade</small></div>
+                                <div><span class="badge bg-success">R$ 120,00</span></div>
+                            </div>
+                            <div class="setor-card d-flex justify-content-between align-items-center">
+                                <div><strong>Arquibancada Lateral</strong><br><small class="text-muted">Visão lateral do palco</small></div>
+                                <div><span class="badge bg-success">R$ 80,00</span> <span class="badge bg-info">Meia-entrada</span></div>
+                            </div>
+                            <div class="setor-card d-flex justify-content-between align-items-center">
+                                <div><strong>Cadeira Superior</strong><br><small class="text-muted">Assentos numerados</small></div>
+                                <div><span class="badge bg-success">R$ 100,00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCamarote">
+                            <i class="bi bi-cup"></i> Camarote
+                            <span class="badge bg-secondary ms-2">Vip</span>
+                        </button>
+                    </h2>
+                    <div id="collapseCamarote" class="accordion-collapse collapse" data-bs-parent="#accordionSetores">
+                        <div class="accordion-body">
+                            <div class="setor-card d-flex justify-content-between align-items-center">
+                                <div><strong>Camarote Master</strong><br><small class="text-muted">Espaço privativo</small></div>
+                                <div><span class="badge bg-success">R$ 500,00</span> <span class="badge bg-danger">Exclusivo</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botão Chamada para Ação -->
+        <div class="text-center mt-4">
+            <button class="btn btn-comprar text-white" id="btnComprar">
+                <i class="bi bi-cart-check"></i> Comprar Ingresso Agora
+            </button>
+            <p class="text-white mt-3 opacity-75">
+                <i class="bi bi-credit-card"></i> Parcelamos em até 6x sem juros | <i class="bi bi-shield-lock"></i> Compra 100% segura
+            </p>
+        </div>
+        
+        <!-- Rodapé -->
+        <div class="footer">
+            <p><i class="bi bi-envelope"></i> contato@showingressos.com | <i class="bi bi-telephone"></i> (11) 4002-8922</p>
+            <p>Realização: IFSP - Desenvolvedor Web - Turma 2</p>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.getElementById('btnComprar').addEventListener('click', function() {
+            alert('🔐 Redirecionando para a área de vendas...\n\n' +
+                  'Você será direcionado para o formulário de cadastro para concluir sua compra.');
+        });
+    </script>
+</body>
+</html>

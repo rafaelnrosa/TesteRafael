@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Rafael Novo da Rosa</title>
+    
+    <!-- Materialize CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    
+    <!-- Materialize Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        .container {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+        
+        /* Cabeçalho com fundo gradiente */
+        .header-title {
+            background: linear-gradient(135deg, #26a69a, #2bbbad);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            color: white;
+            text-align: center;
+        }
+        .header-title h1, 
+        .header-title p {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        
+        /* Badge verde para a idade */
+        .age-badge {
+            background-color: #4caf50;
+            color: white;
+            border-radius: 50px;
+            padding: 5px 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-left: 15px;
+            display: inline-block;
+            vertical-align: middle;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        /* Foto arredondada */
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        /* Botão FLOATING PISCANTE (email) */
+        .floating-email-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #ea4335;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: piscar 1.5s infinite;
+        }
+        .floating-email-btn:hover {
+            transform: scale(1.1);
+            animation: none;
+            background-color: #c5221f;
+        }
+        .floating-email-btn a {
+            color: white;
+            text-decoration: none;
+        }
+        .floating-email-btn i {
+            font-size: 32px;
+        }
+        
+        @keyframes piscar {
+            0% {
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                opacity: 1;
+            }
+            50% {
+                box-shadow: 0 0 20px 8px rgba(234, 67, 53, 0.8);
+                opacity: 0.9;
+            }
+            100% {
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                opacity: 1;
+            }
+        }
+        
+        .section-title {
+            border-left: 4px solid #26a69a;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .skills-table th, .skills-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .skills-table th {
+            background-color: #26a69a;
+            color: white;
+            font-weight: bold;
+        }
+        .badge-futuro {
+            background-color: #ff9800;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .collection .collection-item i {
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Cabeçalho com foto, título e badge -->
+        <div class="header-title">
+            <img src="Foto.jpeg" alt="Foto de Rafael Novo da Rosa" class="profile-img" onerror="this.src='https://via.placeholder.com/150?text=Foto'">
+            <h1>
+                Rafael Novo da Rosa
+                <span class="age-badge">44 anos</span>
+            </h1>
+            <p class="flow-text">Programador Jr | Estudante IFSP</p>
+        </div>
+
+        <div class="row">
+            <!-- COLUNA ESQUERDA -->
+            <div class="col s12 m4">
+                
+                <!-- CARD 1: Contato -->
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title center-align">
+                            <i class="material-icons small">contact_phone</i>
+                            <br>Contato
+                        </span>
+                        <div class="divider"></div>
+                        <p><i class="material-icons tiny">email</i> rapha.nrn@gmail.com</p>
+                        <p><i class="material-icons tiny">phone</i> (51) 99445-8002</p>
+                        <p><i class="material-icons tiny">location_on</i> São José - SC</p>
+                    </div>
+                </div>
+                
+                <!-- COLLECTION 1: Redes / Links -->
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title center-align">
+                            <i class="material-icons small">share</i>
+                            <br>Redes & Links
+                        </span>
+                        <div class="divider"></div>
+                        <div class="collection">
+                            <a href="#" class="collection-item">
+                                <i class="material-icons blue-text">link</i> GitHub
+                            </a>
+                            <a href="#" class="collection-item">
+                                <i class="material-icons blue-text">work</i> LinkedIn
+                            </a>
+                            <a href="#" class="collection-item">
+                                <i class="material-icons green-text">school</i> Portfólio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Vídeo -->
+                <div class="card">
+                    <div class="card-content">
+                        <span class="card-title center-align">
+                            <i class="material-icons small">smart_display</i>
+                            <br>Dica Profissional
+                        </span>
+                        <div class="divider"></div>
+                        <div class="video-container">
+                            <iframe src="https://www.youtube.com/embed/-l4Aa8wef8s" title="Git" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUNA DIREITA -->
+            <div class="col s12 m8">
+                
+                <!-- CARD Experiência -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="section-title">
+                            <h5><i class="material-icons left">work</i>Experiência</h5>
+                        </div>
+                        <div class="divider"></div>
+                        <h6><strong>Programador Jr</strong></h6>
+                        <p><em>Atual</em></p>
+                        <p>Desenvolvimento de sistemas web e manutenção de aplicações.</p>
+                    </div>
+                </div>
+
+                <!-- COLLECTION 2: Habilidades Técnicas -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="section-title">
+                            <h5><i class="material-icons left">code</i>Habilidades Técnicas</h5>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="collection">
+                            <div class="collection-item">
+                                <i class="material-icons teal-text">check_circle</i> HTML5 / CSS3
+                            </div>
+                            <div class="collection-item">
+                                <i class="material-icons teal-text">check_circle</i> JavaScript / jQuery
+                            </div>
+                            <div class="collection-item">
+                                <i class="material-icons teal-text">check_circle</i> Bootstrap / Materialize
+                            </div>
+                            <div class="collection-item">
+                                <i class="material-icons orange-text">pending</i> Java (Spring Boot) - Estudando
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabela de Idiomas -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="section-title">
+                            <h5><i class="material-icons left">language</i>Idiomas & Tecnologias</h5>
+                        </div>
+                        <div class="divider"></div>
+                        <table class="skills-table">
+                            <thead><tr><th>Item</th><th>Nível</th></tr></thead>
+                            <tbody>
+                                <tr><td>Inglês</td><td>Intermediário</td></tr>
+                                <tr><td>Espanhol</td><td>Básico</td></tr>
+                                <tr><td>Java Spring Boot</td><td><span class="badge-futuro">Objetivo Futuro</span></td></tr>
+                                <tr><td>Django Python</td><td><span class="badge-futuro">Objetivo Futuro</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CARD Qualificação (Cursos) -->
+                <div class="card">
+                    <div class="card-content">
+                        <div class="section-title">
+                            <h5><i class="material-icons left">school</i>Qualificação</h5>
+                        </div>
+                        <div class="divider"></div>
+                        <p><strong>Dev. Full Stack Jr. (+praTi & Codifica)</strong> - 2026</p>
+                        <p><strong>IFSP - Desenvolvedor Web</strong> (jQuery, Bootstrap, Materialize, JS)</p>
+                        <p><strong>IFSP - Linux (Básico, Intermediário e Avançado)</strong></p>
+                        <p><strong>IFSP - POO com Java</strong> (Turma 3 - Em andamento)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botão Floating E-mail -->
+    <div class="floating-email-btn">
+        <a href="mailto:rapha.nrn@gmail.com" target="_blank">
+            <i class="material-icons">email</i>
+        </a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

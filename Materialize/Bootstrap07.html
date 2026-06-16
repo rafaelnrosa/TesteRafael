@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show Ingressos - Cadastro de Compra (Atividade aula6)</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Ícones Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .form-header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .form-header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .form-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+        .form-body {
+            padding: 40px;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #ee5a24, #ff6b6b);
+            transform: scale(1.02);
+        }
+        .btn-clear {
+            background-color: #6c757d;
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+        }
+        .btn-clear:hover {
+            background-color: #5a6268;
+        }
+        .required:after {
+            content: " *";
+            color: red;
+        }
+        hr {
+            margin: 25px 0;
+        }
+        .form-floating {
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .card-preco {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h1><i class="bi bi-ticket-perforated"></i> Show Ingressos</h1>
+                <p>Cadastro para compra de ingresso - Brinde: Camiseta Oficial</p>
+            </div>
+            
+            <div class="form-body">
+                <form id="formVenda">
+                    <!-- DADOS DO COMPRADOR com form-floating -->
+                    <h4 class="mb-3"><i class="bi bi-person-circle"></i> Dados do Comprador</h4>
+                    
+                    <!-- form-floating: Nome -->
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="nome" placeholder="Digite seu nome completo" required>
+                        <label for="nome">Nome completo *</label>
+                    </div>
+                    
+                    <!-- form-floating: E-mail -->
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="email" placeholder="seuemail@exemplo.com" required>
+                        <label for="email">E-mail *</label>
+                    </div>
+                    
+                    <!-- INPUT-GROUP: Telefone (com prefixo) -->
+                    <div class="mb-3">
+                        <label class="form-label required">Telefone</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone"></i> +55</span>
+                            <input type="tel" class="form-control" id="telefone" placeholder="(00) 00000-0000" required>
+                        </div>
+                    </div>
+                    
+                    <!-- INPUT-GROUP: CPF (com ícone) -->
+                    <div class="mb-3">
+                        <label class="form-label required">CPF</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                            <input type="text" class="form-control" id="cpf" placeholder="000.000.000-00" required>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- COR DA CAMISETA (BRINDE) -->
+                    <h4 class="mb-3"><i class="bi bi-camera-reels"></i> Brinde - Camiseta</h4>
+                    
+                    <div class="mb-4">
+                        <label class="form-label required">Cor da Camiseta</label>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="corCamiseta" id="preta" value="Preta" checked>
+                                    <label class="form-check-label" for="preta">
+                                        <i class="bi bi-circle-fill" style="color: #000;"></i> Preta
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="corCamiseta" id="branca" value="Branca">
+                                    <label class="form-check-label" for="branca">
+                                        <i class="bi bi-circle-fill" style="color: #fff; text-shadow: 0 0 1px #000;"></i> Branca
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="corCamiseta" id="vermelha" value="Vermelha">
+                                    <label class="form-check-label" for="vermelha">
+                                        <i class="bi bi-circle-fill" style="color: #dc3545;"></i> Vermelha
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="corCamiseta" id="azul" value="Azul">
+                                    <label class="form-check-label" for="azul">
+                                        <i class="bi bi-circle-fill" style="color: #0d6efd;"></i> Azul
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- SETOR DA ARQUIBANCADA (SELECT) com form-floating -->
+                    <h4 class="mb-3"><i class="bi bi-map"></i> Escolha do Setor</h4>
+                    
+                    <div class="form-floating mb-4">
+                        <select class="form-select" id="setor" required>
+                            <option value="" disabled selected>Selecione um setor...</option>
+                            <option value="Pista VIP">Pista VIP - R$ 300,00</option>
+                            <option value="Pista Comum">Pista Comum - R$ 150,00</option>
+                            <option value="Cadeira Superior">Cadeira Superior - R$ 100,00</option>
+                            <option value="Arquibancada Lateral">Arquibancada Lateral - R$ 80,00</option>
+                            <option value="Arquibancada Central">Arquibancada Central - R$ 120,00</option>
+                        </select>
+                        <label for="setor">Setor da Arquibancada *</label>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- FOTO DO COMPRADOR (Crachá) -->
+                    <h4 class="mb-3"><i class="bi bi-camera"></i> Foto para o Crachá</h4>
+                    
+                    <div class="mb-4">
+                        <label for="foto" class="form-label required">Envie sua foto (formato JPG ou PNG)</label>
+                        <input type="file" class="form-control" id="foto" accept="image/jpeg,image/png" required>
+                        <div class="form-text">A foto será utilizada para confeccionar seu crachá de acesso.</div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- INPUT-GROUP: Quantidade de ingressos -->
+                    <h4 class="mb-3"><i class="bi bi-ticket"></i> Quantidade de Ingressos</h4>
+                    
+                    <div class="mb-4">
+                        <label class="form-label required">Quantidade</label>
+                        <div class="input-group">
+                            <button class="btn btn-outline-secondary" type="button" id="btnMenos">-</button>
+                            <input type="number" class="form-control text-center" id="quantidade" value="1" min="1" max="10" style="max-width: 80px;">
+                            <button class="btn btn-outline-secondary" type="button" id="btnMais">+</button>
+                            <span class="input-group-text"><i class="bi bi-currency-dollar"></i> Valor total: </span>
+                            <span class="input-group-text" id="valorTotal">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-preco">
+                        <i class="bi bi-info-circle"></i> O valor total será calculado automaticamente com base no setor escolhido e na quantidade de ingressos.
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- BOTÕES -->
+                    <div class="d-flex justify-content-center gap-3 mt-4">
+                        <button type="submit" class="btn btn-submit text-white">
+                            <i class="bi bi-check-circle"></i> Salvar
+                        </button>
+                        <button type="reset" class="btn btn-clear text-white" id="btnLimpar">
+                            <i class="bi bi-eraser"></i> Limpar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Mapeamento de preços por setor
+        const precos = {
+            'Pista VIP': 300,
+            'Pista Comum': 150,
+            'Cadeira Superior': 100,
+            'Arquibancada Lateral': 80,
+            'Arquibancada Central': 120
+        };
+        
+        // Elementos
+        const setorSelect = document.getElementById('setor');
+        const quantidadeInput = document.getElementById('quantidade');
+        const valorTotalSpan = document.getElementById('valorTotal');
+        const btnMenos = document.getElementById('btnMenos');
+        const btnMais = document.getElementById('btnMais');
+        
+        // Função para atualizar o valor total
+        function atualizarValorTotal() {
+            const setor = setorSelect.value;
+            const quantidade = parseInt(quantidadeInput.value) || 0;
+            
+            if (setor && precos[setor]) {
+                const total = precos[setor] * quantidade;
+                valorTotalSpan.textContent = `R$ ${total.toFixed(2)}`;
+            } else {
+                valorTotalSpan.textContent = 'R$ 0,00';
+            }
+        }
+        
+        // Eventos para atualizar o valor total
+        setorSelect.addEventListener('change', atualizarValorTotal);
+        quantidadeInput.addEventListener('input', atualizarValorTotal);
+        
+        // Botão menos
+        btnMenos.addEventListener('click', function() {
+            let valor = parseInt(quantidadeInput.value) || 1;
+            if (valor > 1) {
+                quantidadeInput.value = valor - 1;
+                atualizarValorTotal();
+            }
+        });
+        
+        // Botão mais
+        btnMais.addEventListener('click', function() {
+            let valor = parseInt(quantidadeInput.value) || 1;
+            if (valor < 10) {
+                quantidadeInput.value = valor + 1;
+                atualizarValorTotal();
+            }
+        });
+        
+        // Validação e submit
+        document.getElementById('formVenda').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const telefone = document.getElementById('telefone').value;
+            const cpf = document.getElementById('cpf').value;
+            const setor = document.getElementById('setor').value;
+            const foto = document.getElementById('foto').value;
+            const corSelecionada = document.querySelector('input[name="corCamiseta"]:checked');
+            const quantidade = document.getElementById('quantidade').value;
+            
+            if (!nome || !email || !telefone || !cpf || !setor || !foto || !corSelecionada) {
+                alert('Por favor, preencha todos os campos obrigatórios (*)');
+                return;
+            }
+            
+            const valorTotal = valorTotalSpan.textContent;
+            
+            alert('✅ Cadastro realizado com sucesso!\n\n' +
+                  'Comprador: ' + nome + '\n' +
+                  'Setor: ' + setor + '\n' +
+                  'Quantidade: ' + quantidade + ' ingresso(s)\n' +
+                  'Valor Total: ' + valorTotal + '\n' +
+                  'Cor da Camiseta: ' + corSelecionada.value + '\n\n' +
+                  'Em breve você receberá o ingresso por e-mail.');
+        });
+        
+        // Botão limpar
+        document.getElementById('btnLimpar').addEventListener('click', function() {
+            document.getElementById('formVenda').reset();
+            setTimeout(atualizarValorTotal, 100);
+        });
+        
+        // Inicializar
+        atualizarValorTotal();
+    </script>
+</body>
+</html>
